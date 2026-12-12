@@ -78,7 +78,7 @@ def fig_alert() -> bytes:
     ax.set_xticklabels([a[0] for a in ALERT])
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("Average precision (1.0 = perfect)")
-    ax.legend(frameon=False, fontsize=9, ncol=2, loc="lower left")
+    ax.legend(frameon=False, fontsize=9, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.09))      # below the plot, off the bars
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_title("Low-oxygen warning: ranking of risky moments, sealed ponds", fontsize=10)
     fig.tight_layout()

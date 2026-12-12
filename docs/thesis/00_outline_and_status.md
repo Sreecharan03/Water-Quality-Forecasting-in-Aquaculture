@@ -20,6 +20,8 @@ Written for: you (the M.Tech student) and your guide, as drafts to edit. Every n
 | `viva_qa.md` | 30 likely questions with honest answers | draft |
 | `claims_table.md` | What you may and may not claim | draft |
 | `figures/` | Three figures from the final test | built |
+| `Thesis_draft.docx` | All chapters in one Word file, with title page and declaration placeholders | built |
+| `Viva_slides.pptx` | 15 slides with speaker notes on the key ones | built |
 
 ## Chapter map to the evidence in the repository
 | Chapter | Evidence |
@@ -38,4 +40,4 @@ Written for: you (the M.Tech student) and your guide, as drafts to edit. Every n
 5. Have the figures and tables checked against `docs/experiments/final_test_report.md` before printing.
 
 ## Suggested length
-About 60 to 80 pages once figures, tables, references and appendices are added.
+`Thesis_draft.docx` is 26 pages now. A full M.Tech thesis is usually longer (check your university's rule); expand with your literature review, a reference list, more result tables and appendices, not with padding.

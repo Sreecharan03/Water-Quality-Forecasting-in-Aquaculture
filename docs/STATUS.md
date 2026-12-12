@@ -27,11 +27,20 @@ On 4 never-seen ponds (about 10 days): oxygen 15 min and 1 h and temperature 1 h
 ## Phase 12: thesis and viva pack (drafts written)
 docs/thesis/: outline, abstract, chapters 1 to 9, claims table, 30 viva questions with honest answers, three figures from the sealed test. Chapter 2 (literature) is a skeleton: the papers still have to be read in full. Review pack: docs/phases/PHASE_12.md.
 
+## Completion pass, 2026-12-12
+- GitHub tests were failing since Phase 9/10 (missing packages); fixed and passing.
+- App: verified from a clean install; limit on the date span; loud warning when the latest oxygen reading is 0; pH is called stuck only after 6 hours (a 2-hour rule would have refused healthy data on about 3% of moments).
+- Chapter 2 rewritten from the papers that could be read; three remain blocked by publisher logins.
+- One Word draft (docs/thesis/Thesis_draft.docx, 26 pages) and 15 viva slides (docs/thesis/Viva_slides.pptx). Rebuild with `python tools/build_thesis_files.py`.
+- Modal cost for this project, 12 Nov to 11 Dec 2026: 0.33 USD (from `modal billing report`).
+
 ## Still open (needs you)
-- Names, university, guide, declaration, ethics statement.
-- Read the papers in docs/literature_matrix.md and rewrite Chapter 2; do not claim novelty before that.
-- Fish Welfare Initiative email (draft in docs/outreach/) and the data-licence question.
-- Check Modal billing on the dashboard; independent paper review; public deployment decision; re-test final_v2 on fresh data.
+- Names, university, guide, declaration, acknowledgements, ethics statement.
+- Read the blocked papers through your library; check Chapter 2; do not claim novelty before that.
+- Fish Welfare Initiative email (docs/outreach/) and the data-licence question.
+- Independent review of the experimental design (guide or examiner).
+- Public deployment decision; merging the branch into main.
+- Re-test final_v2 on fresh data when there is any.
 
 ## Phase 1b: external data (done)
 - AquaSustain-Bench and AquaSense: REJECTED, released data is synthetic (docs/external_data_decision.md).
