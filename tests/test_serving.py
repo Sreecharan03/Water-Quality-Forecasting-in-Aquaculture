@@ -177,3 +177,22 @@ def test_readings_far_outside_the_training_range_are_not_forecast_and_edge_readi
     edge = _csv(mutate=lambda d: d.__setitem__("temperature", list(d["temperature"][:-1]) + [30.5]))           # above p99 (29), below max
     j2 = client.post("/api/forecast", json={"csv_text": edge}).json()
     assert all(x["status"] == "ok" for x in j2["result"]["forecasts"]["Temp"]) and any("edge of what" in i["text"] for i in j2["issues"])
+
+
+def test_dates_far_apart_are_refused_before_a_huge_grid_is_built():
+    csv = _csv() + "2036-01-10 05:00,5.0,8.0,25.0\n"
+    with pytest.raises(ingest.InputProblem, match="days"):
+        ingest.prepare(ingest.parse_text(csv))
+
+
+def test_latest_oxygen_of_zero_raises_a_loud_warning():
+    csv = _csv(mutate=lambda d: d.__setitem__("oxygen", list(d["oxygen"][:-1]) + [0]))
+    grid, issues, _ = ingest.prepare(ingest.parse_text(csv))
+    assert any("check the pond NOW" in i["text"] for i in issues) and np.isnan(grid["DO"].iloc[-1])
+
+
+def test_ph_is_only_called_stuck_after_six_hours_of_the_same_value():
+    two_hours = _csv(mutate=lambda d: d.__setitem__("pH", list(d["pH"][:-8]) + [8.2] * 8))
+    assert not ingest.prepare(ingest.parse_text(two_hours))[2].get("stuck_pH")
+    six_hours = _csv(mutate=lambda d: d.__setitem__("pH", list(d["pH"][:-24]) + [8.2] * 24))
+    assert ingest.prepare(ingest.parse_text(six_hours))[2].get("stuck_pH")

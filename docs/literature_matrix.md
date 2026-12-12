@@ -30,3 +30,6 @@ Search date: 2026-11-13. Search was limited and not exhaustive.
 
 ## Correction (2026-11-14)
 AquaSustain-Bench (Zenodo 10.5281/zenodo.21249767) and AquaSense (Mendeley fhnb2h7hyc) were checked: their released sensor data is **synthetic** (see docs/external_data_decision.md). Do not cite either as evidence about real ponds. Row 12 and earlier mentions of AquaSustain in conversation were based on descriptions, not on the files.
+
+## Reading update (2026-12-12)
+Full or partial text now read for: row 1 (full; note the year is 2026, not 2025: Bailiche et al., Water 18:2558, doi 10.3390/w18202558), row 9 (Cerqueira et al. 2024, part), row 10 (arXiv 2602.05178, part), row 12 (arXiv 2411.12973, part). Publisher login blocked: row 2 (Scientific Reports), row 4 (ScienceDirect), row 6 (Springer). Further searches found SHAP already used for oxygen and aquaculture water-quality work, so SHAP itself is not a gap. No conformal-prediction study of pond oxygen was found (limited search). Details and safe wording: docs/thesis/ch02_literature.md.

@@ -9,7 +9,7 @@ Written for: you (the M.Tech student) and your guide, as drafts to edit. Every n
 |---|---|---|
 | `abstract.md` | One-page abstract | draft |
 | `ch01_introduction.md` | Problem, questions, contributions | draft |
-| `ch02_literature.md` | Related work | **draft with a warning: papers not yet read in full** |
+| `ch02_literature.md` | Related work | draft; key papers read in full or part, three blocked by publisher login |
 | `ch03_data.md` | Datasets, cleaning, features, split | draft |
 | `ch04_methods.md` | Models, ranges, alert, explanations, evaluation rules | draft |
 | `ch05_results.md` | All results, including negative ones | draft |
@@ -32,7 +32,7 @@ Written for: you (the M.Tech student) and your guide, as drafts to edit. Every n
 
 ## What only you can do (I cannot)
 1. Fill in names, university, guide, programme, dates, acknowledgements, declaration, and ethics statement.
-2. **Read the papers** in `docs/literature_matrix.md` in full and rewrite Chapter 2 from what they actually say. Do not claim novelty ("first", "no one has") until you have done a proper search and your guide agrees.
+2. **Read the remaining blocked papers** through your library and check Chapter 2 against the sources. Do not claim novelty ("first", "no one has") until you have done a proper search and your guide agrees.
 3. Check the dataset licence situation (email to the Fish Welfare Initiative is drafted in `docs/outreach/`).
 4. Decide with your guide whether the thesis presents the project as: (a) a rigorous evaluation study with an explainable forecasting system, which is what the evidence supports; or (b) a "high-accuracy model", which the evidence does not support.
 5. Have the figures and tables checked against `docs/experiments/final_test_report.md` before printing.

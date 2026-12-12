@@ -6,7 +6,7 @@ For whoever runs or demonstrates the app. Plain steps; nothing here needs machin
 ```
 pip install -r requirements-app.txt
 modal volume get aquatic-xai-artifacts models/final_v2 ./bundle     # one-time download of the model bundle (needs the Modal profile)
-set AQUATIC_BUNDLE=bundle
+set AQUATIC_BUNDLE=bundle          # Windows Command Prompt; in PowerShell use:  $env:AQUATIC_BUNDLE="bundle"
 uvicorn app.main:app --port 8000
 ```
 Open http://127.0.0.1:8000 . Click **Try an example** then **Get my forecast** to see how it works with made-up numbers.
@@ -18,10 +18,12 @@ Open http://127.0.0.1:8000 . Click **Try an example** then **Get my forecast** t
 | What you see | What it means | What to do |
 |---|---|---|
 | "We need at least 25 hours of readings" | Too little history to see the daily pattern | Send more readings, ending with the latest |
-| "...sensor looks stuck" | The last 2 hours of oxygen (or pH) are exactly the same number | Check the sensor; the app will not forecast that variable |
+| "...sensor looks stuck" | The last 2 hours of oxygen, or the last 6 hours of pH, are exactly the same number | Check the sensor; the app will not forecast that variable |
 | "Less than half of the last 24 hours ... are available" | Too many gaps | Check sensor connection |
 | "...is far outside what this computer learned from" | The pond is unlike the ones the models were trained on (for example much colder water) | Do not rely on the app for that variable |
 | "at the edge of what this computer learned from" | Reading is unusual but still inside the learned range | Use the forecast with extra care |
+| "Your latest oxygen reading is 0" | Usually a sensor fault, but it could be a real emergency | **Check the pond immediately**; do not wait for the app |
+| "Your readings cover ... days" | A mistyped date, or far too much data | Send at most the last 31 days |
 | A reading shown as "ignored" | Exact zeros, impossible values, non-numbers, or conflicting duplicate times | Fix the source if it happens often |
 | "We cannot forecast this" | The app refuses instead of guessing | This is by design |
 

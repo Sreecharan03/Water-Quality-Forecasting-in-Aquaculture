@@ -17,7 +17,9 @@ LIMITS = {"DO": (0.0, 30.0), "pH": (0.0, 14.0), "Temp": (0.0, 45.0)}
 NICE = {"DO": "oxygen", "pH": "pH", "Temp": "temperature"}
 MIN_HISTORY_STEPS = 100            # 25 hours at 15 minutes: yesterday's pattern needs a full day plus margin
 MAX_ROWS = 6000
-STUCK_STEPS = 8                    # 2 hours of identical readings
+STUCK_STEPS = {"DO": 8, "pH": 24}  # identical readings: oxygen 2 h, pH 6 h (healthy pH sensors repeat the same value for 2 h on ~3% of real
+                                   # development moments, for 6 h on ~0.07%; oxygen for 2 h on ~0.1%)
+MAX_SPAN_DAYS = 31                 # guards against a grid with millions of rows from mistyped dates
 ALIASES = {"time": ["time", "timestamp", "date", "datetime", "date_time", "reading time", "when"],
            "DO": ["oxygen", "do", "dissolved oxygen", "dissolved_oxygen", "do_mg_l", "do (mg/l)", "oxygen (mg/l)", "o2"],
            "pH": ["ph", "acidity", "acidity (ph)"],
@@ -86,6 +88,11 @@ def prepare(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict], dict]:
         raise InputProblem("We could not read any of the times. Please use times like 2026-01-12 09:15.")
     if getattr(d["ts_ist"].dt, "tz", None) is not None:
         d["ts_ist"] = d["ts_ist"].dt.tz_localize(None)
+    span_days = (d["ts_ist"].max() - d["ts_ist"].min()).total_seconds() / 86400
+    if span_days > MAX_SPAN_DAYS:
+        raise InputProblem(f"Your readings cover {span_days:,.0f} days. Please send at most the last {MAX_SPAN_DAYS} days, and check that no date is mistyped.")
+    if d.loc[d["ts_ist"] == d["ts_ist"].max(), "DO"].eq(0).any():
+        issues.append({"level": "warn", "text": "Your latest oxygen reading is 0. This is usually a sensor fault, but if it is true your fish are in danger: check the pond NOW. We do not forecast from it."})
     # physical limits and zeros (zeros are sensor faults in this project's data)
     for v in ("DO", "pH", "Temp"):
         x = d[v]
@@ -122,10 +129,10 @@ def prepare(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict], dict]:
     if n < MIN_HISTORY_STEPS:
         raise InputProblem(f"We need at least 25 hours of readings (about {MIN_HISTORY_STEPS} readings every 15 minutes) so the computer can see the daily pattern. You gave us {hours:.0f} hours.")
     # stuck sensors
-    for v in ("DO", "pH"):
-        tail = grid[v].tail(STUCK_STEPS)
+    for v, steps in STUCK_STEPS.items():
+        tail = grid[v].tail(steps)
         if tail.notna().all() and tail.nunique() == 1:
-            issues.append({"level": "warn", "text": f"The {NICE[v]} sensor shows exactly the same number for the last {STUCK_STEPS // 4} hours. That usually means the sensor is stuck, so we will not forecast {NICE[v]}."})
+            issues.append({"level": "warn", "text": f"The {NICE[v]} sensor shows exactly the same number for the last {steps // 4} hours. That usually means the sensor is stuck, so we will not forecast {NICE[v]}."})
             summary[f"stuck_{v}"] = True
     last24 = grid.tail(96)
     for v in ("DO", "pH", "Temp"):

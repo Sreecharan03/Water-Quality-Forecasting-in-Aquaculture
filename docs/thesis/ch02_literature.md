@@ -1,21 +1,35 @@
-# Chapter 2: Related work (DRAFT SKELETON: must be rewritten after reading the papers)
+# Chapter 2: Related work (draft, with reading status per source)
 
-> **Warning.** Everything below comes from search summaries, not from reading the full papers (see `docs/literature_matrix.md`). Before submitting, read each paper, check each statement, add page numbers, and add the missing citations. The statements are reminders of what to look for, not claims you can cite yet.
+**How to use this chapter.** Each source carries a status. **[read]** means the article text was fetched and read (some long sections came back as a machine summary; verify numbers before printing). **[part]** means part was read. **[search]** means only a search summary was seen. **[blocked]** means the publisher required a login. Cite [search] and [blocked] sources only after you have read them yourself.
 
-## 2.1 Deep learning for dissolved oxygen in aquaculture
-The search found a number of 2025 and 2026 papers using Transformers, CNN-Transformer hybrids and recurrent hybrids for dissolved-oxygen prediction in aquaculture (matrix rows 2 to 4). *To check:* which datasets they use, whether testing used unseen ponds or only later times, and whether they compare against "same as now".
+## 2.1 Forecasting dissolved oxygen in aquaculture
+A large number of recent studies apply deep networks (CNN, LSTM, GRU, Transformer and hybrids) to dissolved-oxygen forecasting in ponds and farms [search]. Two that looked closest to our work could not be read: a hybrid deep-learning framework in *Scientific Reports* (2025) [blocked] and a CNN-Transformer hybrid for long-term oxygen prediction (ScienceDirect) [blocked]. Interval (not single-value) oxygen prediction has been proposed with a DeepAR network and signal decomposition (Springer, 2021) [search]; a 2026 process-based mass-balance model also reports prediction bands [search].
 
-## 2.2 Persistence is hard to beat
-One 2025 study of aquaponic fish ponds that forecast pH, temperature and oxygen together reportedly found that a persistence baseline still beat a Transformer on short-term oxygen and pH errors (matrix row 1). If confirmed in the full text, this is the closest published precedent for our Chapter 5 finding, and should be discussed in detail.
+## 2.2 The persistence baseline is hard to beat: the closest precedent
+Bailiche, Kheddar, Bouhedda and Mazari (2026), *Water* 18, 2558, doi 10.3390/w18202558 [read] forecast pH, temperature and dissolved oxygen in catfish aquaponic ponds (four ponds used, readings subsampled to about 100 seconds, chronological split within each pond). Their proposed Transformer was the best of the *learned* models (MAE 1.39, RMSE 2.11), but **persistence beat it on every overall metric** (MAE 0.80, RMSE 1.38). In their leave-one-pond-out test the mean R² was about −0.08, ranging from 0.70 on one pond to −1.17 on another. No explanation method or prediction interval was reported.
 
-## 2.3 Interpretability
-A 2025 ensemble paper notes that interpretability is often missing in deep aquaculture models (matrix row 5). A Temporal Fusion Transformer paper on aquaponics reports built-in variable selection and attention (row 6). *To check:* whether any aquaculture paper tests the stability and faithfulness of explanations, as in our Chapter 6.
+This matches our Chapter 5 finding in a different setting (much shorter horizons, different species and country): trained models can lose to "same as now", and accuracy on new ponds can collapse. Differences to state: their units are aggregated across variables, their horizon is about half an hour, and some of their tables disagree on the persistence error, so quote the numbers with care.
 
-## 2.4 Uncertainty and hypoxia early warning
-Cerqueira et al. (2024) frame fish-farm hypoxia as a threshold-exceedance probability (row 9); a 2026 coastal hypoxia benchmark uses the same 2.0 mg/L level that we chose (row 10). Conformal prediction has been used for water-demand intervals (row 13). *To check:* whether conformal ranges have been applied to pond water-quality forecasts.
+## 2.3 Low-oxygen (hypoxia) forecasting
+Cerqueira et al. (2024), *Frontiers in Aquaculture* 3, 1365123, doi 10.3389/faquc.2024.1365123 [part] forecast oxygen in salmon sea cages on 14 farms in eastern Canada with a global LightGBM model, and turn the forecast into a probability of hypoxia (below **7 mg/L**) using a normal distribution. It is tested on the last 40% of each farm's record. The reported trade-off matches ours: high recall came with many false alarms.
 
-## 2.5 Foundation models, physics-guided learning, control
-Time-series foundation models (row 7, 8) and process-guided learning for lake oxygen (row 12) are possible directions. Reinforcement learning for aeration (row 11) needs aerator logs that our dataset lacks. These are future work.
+Rajasekaran et al. (2026), arXiv 2602.05178 [part], compare BiLSTM, TCN and two Transformers for daily hypoxia (about **2.0 mg/L**) on the Louisiana-Texas shelf. The data are simulated by an ocean model rather than measured by sensors, and no persistence or classical baseline is reported.
 
-## 2.6 Gap statement (to be written only after a proper search)
-Do **not** claim a gap yet. Run a systematic search (Scopus, Web of Science, Google Scholar, arXiv), record queries and dates, then state exactly what is and is not covered. Candidate wording once verified: "To our knowledge, ..." with the search dates.
+**Our difference:** thresholds depend on species and setting (7 mg/L for salmon; we use 2.0 mg/L for warm-water ponds); we compare against three simple warning rules and report false-alarm days.
+
+## 2.4 Explainability
+SHAP is already used in this area: for dissolved-oxygen modelling in rivers (*Applied Sciences*, 2025, doi 10.3390/app15031471) [search], for aquaculture water-quality classification (*Water*, 2025, doi 10.3390/w17202993) [search], and a pond oxygen review describes a physics-plus-CatBoost model explained with SHAP [search]. **So using SHAP is not a contribution of this thesis.** What we add, as far as these searches show, is testing the explanations (stability across seeds, ponds and time, and a deletion test) before showing them. Verify this against the literature before claiming it.
+
+## 2.5 Uncertainty
+Our searches found no paper applying **conformal** prediction to pond oxygen forecasting. This is a limited search, not proof of a gap. Conformal intervals have been used for water demand (EGU 2024 abstract) [search].
+
+## 2.6 Related directions
+- Process-guided learning: Yu et al. (2024), arXiv 2411.12973 [part], add a mass-conservation loss to an LSTM for oxygen in 375 US lakes, with adaptive time steps. No persistence baseline is reported.
+- Temporal Fusion Transformer for aquaponics (Springer, doi 10.1007/s11227-023-05389-8) [blocked].
+- Time-series foundation models and reinforcement learning for aeration [search]; the latter needs aerator logs that our data lack.
+
+## 2.7 Positioning (safe wording)
+"Existing studies commonly compare deep models with one another. Fewer report a persistence or previous-day baseline, test on unseen ponds, or test their explanations. This thesis does those three things under rules fixed in advance." Check each clause against your own reading; do **not** write "first" or "novel".
+
+## 2.8 Still to do
+Read the two [blocked] aquaculture papers through your university library; search Scopus and Google Scholar with recorded queries and dates; add a formal reference list in your university's style.
